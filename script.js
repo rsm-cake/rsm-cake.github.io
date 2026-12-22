@@ -615,3 +615,89 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   });
 });
+/* =========================================================
+   LOGIKA MICRO-INTERACTIONS (NAVBAR, SCROLL & COUNTER HARGA)
+   ========================================================= */
+document.addEventListener("DOMContentLoaded", () => {
+  // 1. Efek Kaca pada Navbar saat halaman di-scroll ke bawah
+  const nav = document.querySelector("header, nav, .navbar");
+  if (nav) {
+    window.addEventListener("scroll", () => {
+      if (window.scrollY > 30) {
+        nav.classList.add("scrolled");
+      } else {
+        nav.classList.remove("scrolled");
+      }
+    }, { passive: true });
+  }
+
+  // 2. Efek Elemen & Kartu Muncul Bertahap saat di-scroll
+  const revealTargets = document.querySelectorAll(
+    "section, .card, .product-card, .katalog-item, [class*='card'], .kalkulator-container, #kalkulator-snack"
+  );
+
+  revealTargets.forEach((el, idx) => {
+    // Jangan sembunyikan bagian paling atas (hero) agar langsung terlihat
+    if (el.getBoundingClientRect().top > window.innerHeight * 0.9) {
+      el.classList.add("rsm-reveal");
+      el.style.transitionDelay = `${(idx % 4) * 0.08}s`;
+    }
+  });
+
+  const revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("is-visible");
+        revealObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+
+  revealTargets.forEach((el) => {
+    if (el.classList.contains("rsm-reveal")) {
+      revealObserver.observe(el);
+    }
+  });
+
+  // 3. Efek Angka Total Harga Berhitung Mulus di Kalkulator Snack Box
+  const hargaElements = document.querySelectorAll(
+    "#total-harga, #totalHarga, .total-harga, [id*='total'], [class*='total']"
+  );
+
+  hargaElements.forEach((el) => {
+    let lastValue = parseInt(el.textContent.replace(/\D/g, ""), 10) || 0;
+    let isAnimating = false;
+
+    const observerHarga = new MutationObserver(() => {
+      if (isAnimating) return;
+      const text = el.textContent;
+      const targetValue = parseInt(text.replace(/\D/g, ""), 10);
+
+      if (!isNaN(targetValue) && targetValue !== lastValue) {
+        isAnimating = true;
+        const startValue = lastValue;
+        const duration = 350; // Durasi hitung cepat 0.35 detik
+        const startTime = performance.now();
+        const hasRp = text.includes("Rp");
+
+        function step(now) {
+          const progress = Math.min((now - startTime) / duration, 1);
+          const ease = 1 - Math.pow(1 - progress, 3);
+          const current = Math.round(startValue + (targetValue - startValue) * ease);
+
+          el.textContent = (hasRp ? "Rp " : "") + current.toLocaleString("id-ID");
+
+          if (progress < 1) {
+            requestAnimationFrame(step);
+          } else {
+            lastValue = targetValue;
+            isAnimating = false;
+          }
+        }
+        requestAnimationFrame(step);
+      }
+    });
+
+    observerHarga.observe(el, { childList: true, characterData: true, subtree: true });
+  });
+});

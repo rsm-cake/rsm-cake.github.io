@@ -609,3 +609,49 @@ button:active, .btn:active, [class*="btn"]:active {
   box-shadow: 0 15px 35px rgba(35, 77, 50, 0.08);
   transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
+/* =========================================================
+   MICRO-INTERACTIONS HALUS (RSM CAKE & COOKIES)
+   ========================================================= */
+
+/* 1. Efek Kaca & Menyusut Rapi pada Navbar saat di-scroll */
+header, nav, .navbar {
+  transition: background-color 0.35s ease, box-shadow 0.35s ease, padding 0.35s ease, backdrop-filter 0.35s ease;
+}
+
+header.scrolled, nav.scrolled, .navbar.scrolled {
+  background-color: rgba(255, 255, 255, 0.85) !important;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+}
+
+/* 2. Efek Kartu Kue Melayang & Zoom Halus */
+.card, .product-card, .katalog-item, [class*="card"] {
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+  will-change: transform;
+}
+
+.card:hover, .product-card:hover, .katalog-item:hover, [class*="card"]:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 14px 28px rgba(0, 0, 0, 0.1);
+}
+
+.card img, .product-card img, .katalog-item img {
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.card:hover img, .product-card:hover img, .katalog-item:hover img {
+  transform: scale(1.06);
+}
+
+/* 3. Persiapan Animasi Muncul Bertahap saat di-Scroll */
+.rsm-reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.65s ease-out, transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.rsm-reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
