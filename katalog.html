@@ -1,54 +1,533 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Katalog Produk - RSM Cake & Cookies</title>
-  <link rel="stylesheet" href="style.css">
-  <link href="https://googleapis.com" rel="stylesheet">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Katalog & Rakit Snack Box — RSM Cake & Cookies</title>
+  <style>
+    :root {
+      --bg: #FFF9F2;
+      --surface: #FFFFFF;
+      --primary: #D95D39;
+      --accent: #1E462E;
+      --gold: #E5A93C;
+      --text: #2A1E17;
+      --muted: #6E5D53;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+      overflow-x: hidden;
+    }
+    h1, h2, h3, .serif { font-family: Georgia, 'Times New Roman', serif; }
+
+    /* CUSTOM CURSOR */
+    @media (pointer: fine) { body, a, button { cursor: none; } }
+    #custom-cursor {
+      position: fixed;
+      width: 20px;
+      height: 20px;
+      border: 2px solid var(--primary);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 9999;
+      transform: translate(-50%, -50%);
+      transition: width 0.2s, height 0.2s, background 0.2s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 700;
+      color: #fff;
+    }
+    #custom-cursor.active {
+      width: 78px;
+      height: 78px;
+      background: rgba(217, 93, 57, 0.92);
+      border-color: transparent;
+    }
+
+    /* NAVBAR */
+    nav {
+      position: sticky;
+      top: 12px;
+      margin: 12px auto 0;
+      width: min(94%, 1180px);
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(14px);
+      border-radius: 100px;
+      padding: 12px 26px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 1000;
+      border: 1px solid #F0DFD1;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.05);
+    }
+    .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--text); font-weight: 800; }
+    .brand img { width: 38px; height: 38px; border-radius: 50%; object-fit: cover; }
+
+    /* LAYOUT UTAMA: KATALOG KIRI + VISUAL SNACK BOX KANAN */
+    .main-layout {
+      max-width: 1220px;
+      margin: 32px auto 80px;
+      padding: 0 20px;
+      display: grid;
+      grid-template-columns: 1fr 390px;
+      gap: 32px;
+      align-items: start;
+    }
+
+    /* FILTER & SEARCH BAR */
+    .filter-bar {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin: 20px 0 28px;
+    }
+    .filter-btn {
+      background: #fff;
+      border: 1.5px solid #EAD9CA;
+      padding: 10px 20px;
+      border-radius: 50px;
+      font-weight: 600;
+      color: var(--text);
+      transition: all 0.25s;
+    }
+    .filter-btn.active, .filter-btn:hover {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+      transform: translateY(-2px);
+    }
+    .search-input {
+      width: 100%;
+      padding: 14px 22px;
+      border-radius: 50px;
+      border: 1.5px solid #EAD9CA;
+      font-size: 0.95rem;
+      outline: none;
+      margin-bottom: 16px;
+      background: #fff;
+    }
+    .search-input:focus { border-color: var(--primary); }
+
+    /* GRID PRODUK */
+    .produk-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 20px;
+    }
+    .card {
+      background: #fff;
+      border-radius: 24px;
+      padding: 14px;
+      border: 1.5px solid #F3E4D7;
+      transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.35s;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+    }
+    .card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 18px 35px rgba(217, 93, 57, 0.14);
+    }
+    .card img {
+      width: 100%;
+      height: 165px;
+      object-fit: cover;
+      border-radius: 18px;
+      margin-bottom: 12px;
+      transition: transform 0.45s ease;
+    }
+    .card:hover img { transform: scale(1.07) rotate(1.5deg); }
+    .card-cat {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--primary);
+      letter-spacing: 0.5px;
+    }
+    .card h4 { font-size: 1.05rem; margin: 4px 0; }
+    .card-price { font-weight: 700; color: var(--accent); margin-bottom: 12px; font-size: 0.95rem; }
+    .card-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .btn-add-box {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      padding: 9px 10px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.8rem;
+      transition: transform 0.2s;
+    }
+    .btn-add-box:active { transform: scale(0.9); }
+    .btn-wa-direct {
+      background: #FDECE4;
+      color: var(--primary);
+      border: none;
+      padding: 9px 10px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.8rem;
+      text-decoration: none;
+      text-align: center;
+    }
+
+    /* VISUAL RAKIT KOTAK SNACK BOX */
+    .snack-builder {
+      position: sticky;
+      top: 90px;
+      background: #fff;
+      border-radius: 28px;
+      padding: 24px;
+      border: 2px solid #EAD7C5;
+      box-shadow: 0 20px 45px rgba(42, 30, 23, 0.08);
+    }
+    .box-stage {
+      background: linear-gradient(180deg, #FFF5EA 0%, #F7E4D0 100%);
+      border: 2.5px dashed var(--primary);
+      border-radius: 22px;
+      padding: 16px;
+      min-height: 175px;
+      margin: 16px 0;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .box-stage.bounce { transform: scale(1.04); }
+    .box-items-visual {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+      width: 100%;
+    }
+    .kue-in-box {
+      position: relative;
+      width: 62px;
+      height: 62px;
+      border-radius: 14px;
+      background: #fff;
+      padding: 4px;
+      box-shadow: 0 6px 14px rgba(0,0,0,0.12);
+      animation: dropInBox 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    @keyframes dropInBox {
+      0% { transform: translateY(-40px) scale(0.4) rotate(-15deg); opacity: 0; }
+      100% { transform: translateY(0) scale(1) rotate(0deg); opacity: 1; }
+    }
+    .kue-in-box img { width: 100%; height: 100%; object-fit: cover; border-radius: 10px; }
+    .kue-in-box .remove-item {
+      position: absolute;
+      top: -6px;
+      right: -6px;
+      background: #D95D39;
+      color: #fff;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      border: none;
+      font-size: 11px;
+      font-weight: 800;
+    }
+
+    .calc-controls { display: flex; flex-direction: column; gap: 10px; margin-top: 12px; }
+    .calc-row { display: flex; justify-content: space-between; align-items: center; font-size: 0.92rem; }
+    .calc-row input[type="number"] {
+      width: 85px;
+      padding: 6px 10px;
+      border-radius: 10px;
+      border: 1.5px solid #DFCBB9;
+      font-weight: 700;
+      text-align: center;
+    }
+    .total-box {
+      background: #F8F3EE;
+      padding: 14px;
+      border-radius: 16px;
+      margin: 12px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 800;
+      font-size: 1.1rem;
+      color: var(--accent);
+    }
+    .btn-order-box {
+      width: 100%;
+      background: #25D366;
+      color: #fff;
+      border: none;
+      padding: 15px;
+      border-radius: 16px;
+      font-weight: 800;
+      font-size: 1rem;
+      box-shadow: 0 10px 20px rgba(37, 211, 102, 0.25);
+    }
+
+    .flying-cake {
+      position: fixed;
+      width: 55px;
+      height: 55px;
+      border-radius: 14px;
+      object-fit: cover;
+      z-index: 9999;
+      pointer-events: none;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    }
+
+    @media (max-width: 920px) {
+      .main-layout { grid-template-columns: 1fr; }
+      .snack-builder { position: static; }
+    }
+  </style>
 </head>
 <body>
 
-  <header class="navbar">
-    <a href="index.html" class="nav-brand" style="text-decoration: none;">
-      <img src="logo.png" alt="Logo RSM Cake" class="nav-logo">
-      <div class="nav-text">
-        <span class="brand-title">RSM Cake & Cookies</span>
-        <span class="brand-sub">HOMEMADE & FRESH</span>
-      </div>
-    </a>
-    <div class="nav-links">
-      <a href="index.html" class="nav-menu-link">← Beranda</a>
-      <a href="https://wa.me" target="_blank" class="btn-wa-top">Chat WhatsApp</a>
-    </div>
-  </header>
+  <div id="custom-cursor"></div>
 
-  <div class="marquee-bar">
-    <div class="marquee-track">
-      ✨ RSM Cake & Cookies • Made by Order & Fresh dari Oven • 100% Mentega Pilihan Tanpa Pengawet • Pengiriman Langsung dari Beji, Depok • Terima Pesanan Hampers & Snack Box ✨
+  <nav>
+    <a href="index.html" class="brand">
+      <img src="logo.png" alt="Logo" onerror="this.style.display='none'">
+      <span>← Beranda RSM Cake</span>
+    </a>
+    <span style="font-weight: 700; color: var(--primary); font-size: 0.9rem;">✨ Made by Order • Depok</span>
+  </nav>
+
+  <div class="main-layout">
+    <div>
+      <h1 class="serif" style="font-size: 2.3rem; margin-bottom: 6px;">Katalog Kue & Camilan</h1>
+      <p style="color: var(--muted);">Klik <strong>"+ ke Box"</strong> untuk merakit isi kotak Snack Box, atau pesan satuan langsung.</p>
+
+      <div class="filter-bar">
+        <button class="filter-btn active" onclick="filterKategori('Semua', this)">Semua Kue</button>
+        <button class="filter-btn" onclick="filterKategori('Bolu', this)">Bolu & Cake</button>
+        <button class="filter-btn" onclick="filterKategori('Tradisional', this)">Kue Basah</button>
+        <button class="filter-btn" onclick="filterKategori('Gurih', this)">Gorengan & Gurih</button>
+        <button class="filter-btn" onclick="filterKategori('Kering', this)">Kue Kering</button>
+      </div>
+
+      <input type="text" id="searchInput" class="search-input" placeholder="🔍 Cari nama kue favoritmu (misal: Risol, Bolu, Nastar)..." onkeyup="renderKatalog()">
+
+      <div id="daftar-produk" class="produk-grid"></div>
+    </div>
+
+    <div class="snack-builder">
+      <div style="display: flex; justify-content: space-between; align-items: center;">
+        <h3 class="serif" style="font-size: 1.4rem;">🎁 Rakit Kotak Snack</h3>
+        <button onclick="kosongkanBox()" style="background: none; border: none; color: var(--primary); font-weight: 700; font-size: 0.85rem;">Reset</button>
+      </div>
+      <p style="font-size: 0.85rem; color: var(--muted); margin-top: 4px;">Pilih kue di samping, kue akan masuk ke kotak ini:</p>
+
+      <div id="boxStage" class="box-stage">
+        <div id="boxVisual" class="box-items-visual">
+          <p style="color: var(--muted); font-size: 0.88rem; text-align: center;">Kotak masih kosong.<br>Klik <strong>"+ ke Box"</strong> pada kue pilihanmu!</p>
+        </div>
+      </div>
+
+      <div class="calc-controls">
+        <div class="calc-row">
+          <label><input type="checkbox" id="pakaiDus" checked onchange="hitungTotal()"> Kemasan Dus + Tisu (+Rp1.500)</label>
+        </div>
+        <div class="calc-row">
+          <label><input type="checkbox" id="pakaiAir" onchange="hitungTotal()"> Tambah Air Mineral Gelas (+Rp1.000)</label>
+        </div>
+        <div class="calc-row">
+          <span>Jumlah Pesanan (Box):</span>
+          <input type="number" id="jumlahBox" value="10" min="1" onchange="hitungTotal()" onkeyup="hitungTotal()">
+        </div>
+        <div class="calc-row" style="color: var(--muted); font-size: 0.85rem;">
+          <span>Harga per 1 Box:</span>
+          <strong id="hargaSatuanBox">Rp 0</strong>
+        </div>
+      </div>
+
+      <div class="total-box">
+        <span>Total Estimasi:</span>
+        <span id="totalHargaAll">Rp 0</span>
+      </div>
+
+      <button class="btn-order-box" onclick="pesanSnackBoxWA()">📲 Pesan Paket Box via WhatsApp</button>
     </div>
   </div>
 
-  <main class="container" style="padding-top: 35px;">
-    <div class="katalog-header">
-      <h2>Katalog Produk RSM Cake</h2>
-      <p>Pilih kategori di bawah ini untuk melihat varian menu, ukuran, dan harga</p>
-      <div class="kategori-tabs">
-        <button class="tab-btn active" onclick="tampilkanKategori('kue-kering', this)">🍪 Aneka Kue Kering</button>
-        <button class="tab-btn" onclick="tampilkanKategori('bolu', this)">🍰 Aneka Bolu</button>
-        <button class="tab-btn" onclick="tampilkanKategori('snack', this)">🥐 Aneka Snack</button>
-      </div>
-    </div>
+  <script>
+    const NOMOR_WA = "6288804009960";
 
-    <div id="info-kategori" class="deskripsi-kategori"></div>
-    <div id="daftar-produk" class="produk-grid"></div>
-  </main>
+    const produkList = [
+      { nama: "Bolu Jadul Polos", harga: 45000, kategori: "Bolu", img: "Bolu Jadul Polos.png" },
+      { nama: "Bolu Jadul (Slice)", harga: 4000, kategori: "Bolu", img: "Bolu Jadul Polos ( Slice ).png" },
+      { nama: "Bolu Pandan", harga: 45000, kategori: "Bolu", img: "Bolu Pandan.png" },
+      { nama: "Bolu Karamel Sarang Semut", harga: 50000, kategori: "Bolu", img: "Bolu Karamel Sarang Semut.png" },
+      { nama: "Bolu Ketan Hitam Kukus", harga: 55000, kategori: "Bolu", img: "Bolu Ketan Hitam Kukus.png" },
+      { nama: "Bolu Kukus Mekar", harga: 3500, kategori: "Tradisional", img: "Bolu Kukus Mekar.png" },
+      { nama: "Bolu Kukus Gula Merah", harga: 3500, kategori: "Tradisional", img: "Bolu Kukus Gula Merah.png" },
+      { nama: "Bolu Pisang", harga: 45000, kategori: "Bolu", img: "Bolu Pisang.png" },
+      { nama: "Bolu Tape", harga: 45000, kategori: "Bolu", img: "Bolu Tape.png" },
+      { nama: "Dadar Gulung", harga: 3500, kategori: "Tradisional", img: "Dadar Gulung.png" },
+      { nama: "Klepon", harga: 3500, kategori: "Tradisional", img: "Klepon.png" },
+      { nama: "Kue Pepe (Slice)", harga: 4000, kategori: "Tradisional", img: "Kue Pepe ( Slice ).png" },
+      { nama: "Putri Ayu", harga: 3500, kategori: "Tradisional", img: "Putri Ayu.png" },
+      { nama: "Talam Ubi Ungu", harga: 3500, kategori: "Tradisional", img: "Talam Ubi Ungu.png" },
+      { nama: "Talam Asin Ebi", harga: 4000, kategori: "Tradisional", img: "Talam Asin Ebi.png" },
+      { nama: "Soes Vla Susu", harga: 4500, kategori: "Tradisional", img: "Soes Vla Susu.png" },
+      { nama: "Pie Susu", harga: 4000, kategori: "Tradisional", img: "Pie Susu.png" },
+      { nama: "Risol Sosis", harga: 4500, kategori: "Gurih", img: "Risol Sosis.png" },
+      { nama: "Risol Sayur + Ayam", harga: 4500, kategori: "Gurih", img: "Risol Sayur + Ayam.png" },
+      { nama: "Risol Bihun", harga: 3500, kategori: "Gurih", img: "Risol Bihun.png" },
+      { nama: "Lemper Ayam", harga: 4500, kategori: "Gurih", img: "Lemper.png" },
+      { nama: "Tahu Fantasi", harga: 4000, kategori: "Gurih", img: "Tahu Fantasi.png" },
+      { nama: "Pizza Mini", harga: 5000, kategori: "Gurih", img: "Pizza Mini.png" },
+      { nama: "Kastangel Premium", harga: 85000, kategori: "Kering", img: "Kastangel.png" },
+      { nama: "Putri Salju", harga: 75000, kategori: "Kering", img: "Putri Salju.png" },
+      { nama: "Lidah Kucing", harga: 70000, kategori: "Kering", img: "Lidah Kucing.png" },
+      { nama: "Sagu Keju", harga: 75000, kategori: "Kering", img: "Sagu Keju.png" },
+      { nama: "Kue Kacang", harga: 65000, kategori: "Kering", img: "Kue Kacang.png" }
+    ];
 
-  <footer>
-    <p style="margin-bottom: 6px;">📍 <strong>Beji, Depok</strong> • WhatsApp: 0888-0400-9960</p>
-    <p style="font-size: 0.82rem; opacity: 0.85;">&copy; 2026 <strong>RSM Cake & Cookies</strong>. Homemade & Fresh.</p>
-  </footer>
+    let kategoriAktif = "Semua";
+    let isiSnackBox = [];
 
-  <script src="script.js"></script>
+    function formatRupiah(angka) {
+      return "Rp " + angka.toLocaleString("id-ID");
+    }
+
+    function filterKategori(kat, btn) {
+      kategoriAktif = kat;
+      document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      renderKatalog();
+    }
+
+    function renderKatalog() {
+      const keyword = document.getElementById("searchInput").value.toLowerCase();
+      const container = document.getElementById("daftar-produk");
+      container.innerHTML = "";
+
+      const filtered = produkList.filter(p => {
+        const matchKat = kategoriAktif === "Semua" || p.kategori === kategoriAktif;
+        const matchKey = p.nama.toLowerCase().includes(keyword);
+        return matchKat && matchKey;
+      });
+
+      filtered.forEach((item, idx) => {
+        const waText = encodeURIComponent(`Halo RSM Cake, saya mau pesan *${item.nama}* (${formatRupiah(item.harga)}).`);
+        const card = document.createElement("div");
+        card.className = "card";
+        card.innerHTML = `
+          <div>
+            <img src="${item.img}" alt="${item.nama}" onerror="this.src='logo.png'">
+            <span class="card-cat">${item.kategori}</span>
+            <h4>${item.nama}</h4>
+            <div class="card-price">${formatRupiah(item.harga)}</div>
+          </div>
+          <div class="card-actions">
+            <button class="btn-add-box" onclick="tambahKeBox(${idx}, event)">+ ke Box</button>
+            <a href="https://wa.me/6288804009960?text=${waText}" target="_blank" class="btn-wa-direct">Pesan</a>
+          </div>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    function tambahKeBox(indexProduk, event) {
+      const keyword = document.getElementById("searchInput").value.toLowerCase();
+      const filtered = produkList.filter(p => (kategoriAktif === "Semua" || p.kategori === kategoriAktif) && p.nama.toLowerCase().includes(keyword));
+      const item = filtered[indexProduk];
+      if (!item) return;
+
+      const boxStage = document.getElementById("boxStage");
+      const boxRect = boxStage.getBoundingClientRect();
+
+      const flyer = document.createElement("img");
+      flyer.src = item.img;
+      flyer.className = "flying-cake";
+      flyer.style.left = event.clientX + "px";
+      flyer.style.top = event.clientY + "px";
+      document.body.appendChild(flyer);
+
+      flyer.animate([
+        { left: event.clientX + "px", top: event.clientY + "px", transform: "scale(1) rotate(0deg)", opacity: 1 },
+        { left: (boxRect.left + boxRect.width / 2 - 25) + "px", top: (boxRect.top + boxRect.height / 2 - 25) + "px", transform: "scale(0.5) rotate(25deg)", opacity: 0.8 }
+      ], {
+        duration: 550,
+        easing: "cubic-bezier(0.25, 1, 0.5, 1)"
+      }).onfinish = () => {
+        flyer.remove();
+        isiSnackBox.push(item);
+        renderBoxVisual();
+        boxStage.classList.add("bounce");
+        setTimeout(() => boxStage.classList.remove("bounce"), 300);
+      };
+    }
+
+    function hapusDariBox(idx) {
+      isiSnackBox.splice(idx, 1);
+      renderBoxVisual();
+    }
+
+    function kosongkanBox() {
+      isiSnackBox = [];
+      renderBoxVisual();
+    }
+
+    function renderBoxVisual() {
+      const visual = document.getElementById("boxVisual");
+      if (isiSnackBox.length === 0) {
+        visual.innerHTML = `<p style="color: var(--muted); font-size: 0.88rem; text-align: center;">Kotak masih kosong.<br>Klik <strong>"+ ke Box"</strong> pada kue pilihanmu!</p>`;
+      } else {
+        visual.innerHTML = isiSnackBox.map((item, i) => `
+          <div class="kue-in-box" title="${item.nama}">
+            <img src="${item.img}" alt="${item.nama}" onerror="this.src='logo.png'">
+            <button class="remove-item" onclick="hapusDariBox(${i})">×</button>
+          </div>
+        `).join("");
+      }
+      hitungTotal();
+    }
+
+    function hitungTotal() {
+      let hargaKue = isiSnackBox.reduce((sum, item) => sum + item.harga, 0);
+      if (isiSnackBox.length > 0) {
+        if (document.getElementById("pakaiDus").checked) hargaKue += 1500;
+        if (document.getElementById("pakaiAir").checked) hargaKue += 1000;
+      }
+      const qty = parseInt(document.getElementById("jumlahBox").value) || 1;
+      document.getElementById("hargaSatuanBox").textContent = formatRupiah(hargaKue);
+      document.getElementById("totalHargaAll").textContent = formatRupiah(hargaKue * qty);
+    }
+
+    function pesanSnackBoxWA() {
+      if (isiSnackBox.length === 0) {
+        alert("Pilih minimal 1 kue ke dalam kotak Snack Box dulu ya!");
+        return;
+      }
+      const daftarNama = isiSnackBox.map(i => `- ${i.nama} (${formatRupiah(i.harga)})`).join("\n");
+      const dus = document.getElementById("pakaiDus").checked ? "Ya (+Rp1.500)" : "Tidak";
+      const air = document.getElementById("pakaiAir").checked ? "Ya (+Rp1.000)" : "Tidak";
+      const qty = document.getElementById("jumlahBox").value;
+      const total = document.getElementById("totalHargaAll").textContent;
+
+      const pesan = `Halo *RSM Cake & Cookies*, saya mau pesan paket *Rakit Snack Box*:\n\n*Isi Per Box:*\n${daftarNama}\n\n• Dus + Tisu: ${dus}\n• Air Mineral: ${air}\n• Jumlah Pesanan: *${qty} Box*\n• Estimasi Total: *${total}*\n\nMohon info ketersediaannya ya!`;
+      window.open(`https://wa.me/6288804009960?text=${encodeURIComponent(pesan)}`, "_blank");
+    }
+
+    const cursor = document.getElementById("custom-cursor");
+    document.addEventListener("mousemove", (e) => {
+      cursor.style.left = e.clientX + "px";
+      cursor.style.top = e.clientY + "px";
+    });
+
+    renderKatalog();
+  </script>
 </body>
 </html>
