@@ -1,0 +1,540 @@
+* { margin: 0; padding: 0; box-sizing: border-box; scroll-behavior: smooth; }
+
+body {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  background: linear-gradient(-45deg, #fdf8f4, #f9ebe2, #f5dfd3, #fcf4ee);
+  background-size: 400% 400%;
+  animation: gradientMewah 14s ease infinite;
+  color: #2d3436;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+@keyframes gradientMewah {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* PARTIKEL EMAS MELAYANG */
+.partikel-wadah { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
+.partikel-emas {
+  position: absolute; bottom: -20px; border-radius: 50%; opacity: 0.65;
+  background: radial-gradient(circle, #e6b85c 0%, rgba(230, 184, 92, 0) 70%);
+  animation: naikMewah linear infinite;
+}
+@keyframes naikMewah {
+  0% { transform: translateY(0) scale(0.8); opacity: 0; }
+  30% { opacity: 0.8; }
+  100% { transform: translateY(-105vh) scale(1.3); opacity: 0; }
+}
+
+/* NAVBAR */
+.navbar {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 12px 6%; background: rgba(255, 255, 255, 0.85); backdrop-filter: blur(12px);
+  position: sticky; top: 0; z-index: 100; border-bottom: 1px solid rgba(255, 255, 255, 0.7);
+}
+.nav-brand { display: flex; align-items: center; gap: 12px; }
+.nav-logo { width: 52px; height: 52px; object-fit: contain; mix-blend-mode: multiply; }
+.nav-text { display: flex; flex-direction: column; }
+.brand-title { font-family: 'Playfair Display', serif; font-weight: 700; font-size: 1.15rem; color: #1b4332; }
+.brand-sub { font-size: 0.65rem; letter-spacing: 1.2px; color: #c94a38; font-weight: 700; }
+.nav-links { display: flex; align-items: center; gap: 18px; }
+.nav-menu-link { text-decoration: none; color: #1b4332; font-weight: 600; font-size: 0.9rem; }
+.btn-wa-top {
+  background: linear-gradient(135deg, #1b4332, #2d6a4f); color: #fff; text-decoration: none;
+  padding: 9px 20px; border-radius: 50px; font-size: 0.85rem; font-weight: 600;
+}
+
+/* PITA PROMO BERJALAN */
+.marquee-bar {
+  background: linear-gradient(90deg, #1b4332, #2d6a4f, #1b4332);
+  color: #f8e5b8; font-size: 0.78rem; font-weight: 600; letter-spacing: 0.8px;
+  padding: 7px 0; overflow: hidden; white-space: nowrap; position: relative; z-index: 99;
+}
+.marquee-track { display: inline-block; padding-left: 100%; animation: jalanMewah 22s linear infinite; }
+@keyframes jalanMewah { 0% { transform: translateX(0); } 100% { transform: translateX(-100%); } }
+
+/* HERO SECTION */
+.hero {
+  min-height: 83vh; display: flex; flex-direction: column; justify-content: center;
+  align-items: center; text-align: center; padding: 40px 20px; position: relative; z-index: 1;
+}
+.hero-logo {
+  width: 230px; height: auto; margin-bottom: 14px; mix-blend-mode: multiply;
+  border-radius: 50%; padding: 12px; border: 1.5px dashed rgba(212, 163, 89, 0.6);
+  animation: logoMelayang 4.5s ease-in-out infinite;
+}
+@keyframes logoMelayang { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-9px); } }
+
+.badge-pill {
+  background: rgba(255, 255, 255, 0.88); border: 1px solid #e6cfc1; color: #5c4b43;
+  padding: 7px 18px; border-radius: 50px; font-size: 0.8rem; font-weight: 600; margin-bottom: 18px;
+}
+.hero h1 {
+  font-family: 'Playfair Display', serif; font-size: 2.4rem; max-width: 750px; line-height: 1.25; margin-bottom: 16px;
+  background: linear-gradient(90deg, #1b4332 0%, #1b4332 40%, #b8863b 50%, #1b4332 60%, #1b4332 100%);
+    background-size: 200% auto; background-clip: text; -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  animation: kilauJudul 5s linear infinite;
+}
+@keyframes kilauJudul { 0% { background-position: 200% center; } 100% { background-position: -200% center; } }
+.hero-desc { max-width: 590px; color: #596266; font-size: 0.96rem; margin-bottom: 30px; }
+
+.btn-primary {
+  position: relative; overflow: hidden; background: linear-gradient(135deg, #e05a47, #c84634);
+  color: #fff; text-decoration: none; padding: 14px 36px; border-radius: 50px;
+  font-weight: 600; font-size: 0.98rem; box-shadow: 0 8px 22px rgba(224, 90, 71, 0.35); transition: 0.25s;
+}
+.btn-primary::after {
+  content: ""; position: absolute; top: 0; left: -75%; width: 50%; height: 100%;
+  background: linear-gradient(to right, rgba(255,255,255,0), rgba(255,255,255,0.4));
+  transform: skewX(-25deg); animation: kilau 3.5s infinite;
+}
+@keyframes kilau { 0% { left: -75%; } 35%, 100% { left: 130%; } }
+.btn-primary:hover { transform: translateY(-3px); }
+
+/* CONTAINER & CARDS */
+.container { max-width: 1100px; margin: 0 auto; padding: 45px 20px 70px; position: relative; z-index: 1; }
+.section-title, .katalog-header { text-align: center; margin-bottom: 32px; }
+.section-title h2, .katalog-header h2 { font-family: 'Playfair Display', serif; font-size: 1.95rem; color: #1b4332; margin-bottom: 6px; }
+.section-title p, .katalog-header p { color: #636e72; font-size: 0.95rem; }
+
+.fitur-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 24px; }
+.fitur-card {
+  background: rgba(255, 255, 255, 0.88); padding: 28px 24px; border-radius: 18px; text-align: center;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.04); border: 1px solid #fff; transition: 0.35s;
+}
+.fitur-card:hover { transform: translateY(-8px) scale(1.02); box-shadow: 0 18px 36px rgba(212, 163, 89, 0.22); }
+.fitur-icon { font-size: 2.3rem; margin-bottom: 12px; }
+.fitur-card h3 { font-size: 1.12rem; color: #1b4332; margin-bottom: 8px; }
+.fitur-card p { font-size: 0.88rem; color: #636e72; }
+
+/* KATALOG & PRODUK */
+.kategori-tabs { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; margin-top: 24px; }
+.tab-btn {
+  padding: 11px 24px; border: 2px solid #1b4332; background: rgba(255, 255, 255, 0.9);
+  color: #1b4332; border-radius: 50px; font-size: 0.92rem; font-weight: 600; cursor: pointer; transition: 0.25s;
+}
+.tab-btn:hover, .tab-btn.active { background: #1b4332; color: #fff; }
+
+.deskripsi-kategori {
+  background: rgba(255, 255, 255, 0.9); padding: 20px 28px; border-radius: 16px;
+  text-align: center; max-width: 780px; margin: 0 auto 32px; box-shadow: 0 6px 20px rgba(0,0,0,0.04);
+}
+.deskripsi-kategori h3 { font-family: 'Playfair Display', serif; color: #1b4332; font-size: 1.35rem; margin-bottom: 6px; }
+.deskripsi-kategori p { color: #555; font-size: 0.92rem; }
+
+.produk-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 24px; }
+.produk-card {
+  background: rgba(255, 255, 255, 0.95); border-radius: 18px; overflow: hidden;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.05); display: flex; flex-direction: column; transition: 0.3s;
+}
+.produk-card:hover { transform: translateY(-6px); }
+.produk-card img { width: 100%; height: 230px; object-fit: cover; background: #f9f3ef; }
+.card-body { padding: 18px; display: flex; flex-direction: column; flex-grow: 1; }
+.card-body h4 { font-size: 1.08rem; color: #1b4332; margin-bottom: 6px; }
+.desc-produk { font-size: 0.85rem; color: #636e72; margin-bottom: 14px; flex-grow: 1; }
+
+.pilihan-ukuran { display: flex; gap: 8px; margin-bottom: 14px; }
+.btn-ukuran {
+  flex: 1; padding: 6px 8px; font-size: 0.78rem; font-weight: 600; border: 1px solid #dcdde1;
+  background: #f8f9fa; color: #2d3436; border-radius: 8px; cursor: pointer;
+}
+.btn-ukuran.active { border-color: #1b4332; background: #e8f3ee; color: #1b4332; }
+
+.card-footer { display: flex; justify-content: space-between; align-items: center; padding-top: 12px; border-top: 1px solid #f1f2f6; }
+.harga { font-weight: 700; font-size: 1.05rem; color: #1b4332; }
+.btn-pesan { background: #25d366; color: #fff; border: none; padding: 8px 18px; border-radius: 8px; font-weight: 600; font-size: 0.85rem; cursor: pointer; }
+
+.info-banner {
+  margin-top: 45px; background: rgba(255, 255, 255, 0.9); border-radius: 18px; padding: 24px 30px;
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 24px;
+}
+.info-item h4 { color: #1b4332; margin-bottom: 6px; font-size: 1rem; }
+.info-item p { font-size: 0.88rem; color: #555; }
+footer { text-align: center; padding: 28px 20px; background: #1b4332; color: #fff; font-size: 0.9rem; position: relative; z-index: 1; }
+
+/* PELAYAN VIRTUAL */
+.pelayan-widget { position: fixed; bottom: 65px; right: 22px; z-index: 999; display: flex; flex-direction: column; align-items: flex-end; gap: 10px; }
+.pelayan-bubble {
+  background: #fff; border: 1px solid #ebd7ca; border-radius: 18px 18px 4px 18px;
+  padding: 16px 18px; width: 295px; box-shadow: 0 12px 32px rgba(0, 0, 0, 0.15);
+}
+.pelayan-bubble.hidden { display: none; }
+.pelayan-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+.pelayan-nama { font-size: 0.78rem; font-weight: 700; color: #1b4332; }
+.pelayan-close { background: none; border: none; font-size: 1.1rem; color: #999; cursor: pointer; }
+.pelayan-teks { font-size: 0.84rem; color: #2d3436; margin-bottom: 12px; line-height: 1.45; }
+.pelayan-opsi { display: flex; flex-direction: column; gap: 6px; }
+.btn-opsi-pelayan {
+  background: #fdf6f0; border: 1px solid #e6cfc1; color: #1b4332; padding: 8px 12px;
+  border-radius: 10px; font-size: 0.8rem; font-weight: 600; text-align: left; cursor: pointer;
+}
+.btn-opsi-pelayan:hover { background: #1b4332; color: #fff; }
+.pelayan-avatar {
+  width: 62px; height: 62px; border-radius: 50%; background: linear-gradient(135deg, #1b4332, #2d6a4f);
+  color: #fff; border: 3px solid #fff; font-size: 1.85rem; display: flex; align-items: center;
+  justify-content: center; cursor: pointer;
+  animation: sapaGoyang 3s ease-in-out infinite, denyutMewah 2.2s infinite;
+}
+@keyframes sapaGoyang {
+  0%, 100% { transform: rotate(0deg); }
+  15% { transform: rotate(-10deg) scale(1.06); }
+  30% { transform: rotate(10deg) scale(1.06); }
+  45% { transform: rotate(0deg); }
+}
+
+@keyframes denyutMewah {
+  0% { box-shadow: 0 0 0 0 rgba(212, 163, 89, 0.6); }
+  70% { box-shadow: 0 0 0 16px rgba(212, 163, 89, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(212, 163, 89, 0); }
+}
+
+@media (max-width: 600px) {
+  .hero h1 { font-size: 1.8rem; }
+  .tab-btn { width: 100%; }
+  .pelayan-bubble { width: 265px; }
+}
+/* ================= POPUP DETAIL PRODUK & KOMPOSISI ================= */
+.produk-card img, .produk-card h4 {
+  cursor: pointer;
+}
+
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.65);
+  backdrop-filter: blur(5px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 2000;
+  padding: 20px;
+  animation: fadeInModal 0.25s ease;
+}
+
+.modal-overlay.hidden {
+  display: none;
+}
+
+@keyframes fadeInModal {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.modal-box {
+  background: #ffffff;
+  border-radius: 22px;
+  max-width: 760px;
+  width: 100%;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+  position: relative;
+  animation: scaleUpModal 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+@keyframes scaleUpModal {
+  from { transform: scale(0.9); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+.modal-close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.9);
+  border: 1px solid #e5d5cb;
+  font-size: 1.3rem;
+  color: #1b4332;
+  cursor: pointer;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.modal-close:hover {
+  background: #e05a47;
+  color: #ffffff;
+}
+
+.modal-img-wrap {
+  background: #fdf6f0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.modal-img-wrap img {
+  width: 100%;
+  height: 100%;
+  max-height: 430px;
+  object-fit: cover;
+}
+
+.modal-info {
+  padding: 28px 26px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.modal-badge {
+  display: inline-block;
+  background: #e8f3ee;
+  color: #1b4332;
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 4px 12px;
+  border-radius: 50px;
+  margin-bottom: 8px;
+  width: fit-content;
+}
+
+.modal-info h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.55rem;
+  color: #1b4332;
+  margin-bottom: 8px;
+}
+
+.modal-desc {
+  font-size: 0.88rem;
+  color: #555555;
+  margin-bottom: 14px;
+}
+
+.komposisi-box {
+  background: #fdf8f4;
+  border: 1px solid #ebd7ca;
+  border-radius: 12px;
+  padding: 12px 14px;
+  margin-bottom: 16px;
+}
+
+.komposisi-box h5 {
+  font-size: 0.82rem;
+  color: #1b4332;
+  margin-bottom: 6px;
+}
+
+.komposisi-list {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.komposisi-list li {
+  background: #ffffff;
+  border: 1px solid #e6cfc1;
+  color: #5c4b43;
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 3px 10px;
+  border-radius: 50px;
+}
+
+@media (max-width: 700px) {
+  .modal-overlay {
+    padding: 12px;
+    align-items: flex-start;
+    overflow-y: auto;
+  }
+
+  .modal-box {
+    grid-template-columns: 1fr;
+    max-height: none;
+    margin: auto 0;
+  }
+
+  .modal-img-wrap {
+    padding: 12px;
+    background: #fdf6f0;
+  }
+
+    .modal-img-wrap img {
+    width: auto !important;
+    max-width: 100%;
+    height: auto !important;
+    max-height: 260px !important; /* Atur angka ini (misal 240px - 280px) sesuai besar foto yang diinginkan */
+    object-fit: contain !important;
+    border-radius: 12px;
+  }
+  .modal-info {
+    padding: 20px 18px;
+  }
+}
+/* KILAU ELEGAN SAAT KARTU PRODUK DISENTUH */
+.produk-card {
+  position: relative;
+}
+
+.produk-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(to right, rgba(255,255,255,0) 0%, rgba(255,255,255,0.45) 50%, rgba(255,255,255,0) 100%);
+  transform: skewX(-25deg);
+  transition: left 0.65s ease;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.produk-card:hover::before {
+  left: 140%;
+}
+/* ================= FULL ANIMASI MEWAH ================= */
+
+/* 1. Navbar Turun Halus Saat Web Dibuka */
+.navbar {
+  animation: turunNavbar 0.7s ease-out;
+}
+@keyframes turunNavbar {
+  from { transform: translateY(-100%); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+/* 2. Kilau Emas Menyapu Judul Katalog & Deskripsi */
+.katalog-header h2, .section-title h2 {
+  background: linear-gradient(90deg, #1b4332 0%, #1b4332 35%, #c5933e 50%, #1b4332 65%, #1b4332 100%);
+  background-size: 200% auto;
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: sapuEmas 4.5s linear infinite;
+}
+@keyframes sapuEmas {
+  0% { background-position: 200% center; }
+  100% { background-position: -200% center; }
+}
+
+/* 3. Tombol Kategori Berdenyut Lembut Saat Aktif */
+.tab-btn {
+  transition: all 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+.tab-btn.active {
+  animation: denyutTab 2.5s infinite;
+}
+@keyframes denyutTab {
+  0%, 100% { box-shadow: 0 4px 14px rgba(27, 67, 50, 0.25); }
+  50% { box-shadow: 0 8px 24px rgba(197, 147, 62, 0.45); }
+}
+
+/* 4. Kotak Deskripsi Kategori Melayang Muncul */
+.deskripsi-kategori {
+  animation: munculZoom 0.5s ease-out;
+  border: 1px solid rgba(212, 163, 89, 0.35);
+}
+@keyframes munculZoom {
+  from { opacity: 0; transform: scale(0.95) translateY(12px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+/* 5. Kartu Produk Muncul Bergelombang & Zoom Halus Saat Disentuh */
+.produk-card {
+  opacity: 0;
+  animation: kartuNaik 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+.produk-card:nth-child(1) { animation-delay: 0.05s; }
+.produk-card:nth-child(2) { animation-delay: 0.12s; }
+.produk-card:nth-child(3) { animation-delay: 0.19s; }
+.produk-card:nth-child(4) { animation-delay: 0.26s; }
+.produk-card:nth-child(5) { animation-delay: 0.33s; }
+.produk-card:nth-child(6) { animation-delay: 0.40s; }
+.produk-card:nth-child(7) { animation-delay: 0.47s; }
+.produk-card:nth-child(8) { animation-delay: 0.54s; }
+.produk-card:nth-child(9) { animation-delay: 0.61s; }
+.produk-card:nth-child(10) { animation-delay: 0.68s; }
+
+@keyframes kartuNaik {
+  from { opacity: 0; transform: translateY(28px) scale(0.96); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.produk-card:hover {
+  transform: translateY(-8px) scale(1.015);
+  box-shadow: 0 16px 34px rgba(27, 67, 50, 0.12);
+}
+
+/* 6. Tombol Pesan WA Memantul Halus */
+.btn-pesan {
+  transition: transform 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.25s;
+}
+.btn-pesan:hover {
+  transform: scale(1.08);
+  box-shadow: 0 6px 16px rgba(37, 211, 102, 0.4);
+}
+/* 1. Efek Kartu Produk: Terangkat lembut & bayangan hangat saat disentuh */
+.produk-card, .card {
+  transition: transform 0.4s cubic-bezier(0.25, 0.8, 0.25, 1), 
+              box-shadow 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+  overflow: hidden;
+}
+
+.produk-card:hover, .card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 18px 35px rgba(184, 134, 11, 0.15); /* Bayangan nuansa emas lembut */
+}
+
+/* 2. Efek Zoom Halus pada Foto Kue saat Kursor di Atas Kartu */
+.produk-card img, .card img {
+  transition: transform 0.6s ease;
+}
+
+.produk-card:hover img, .card:hover img {
+  transform: scale(1.06);
+}
+
+/* 3. Efek Kilau Mewah (Shimmer) pada Tombol Pesan */
+button, .btn-pesan {
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.2s ease, box-shadow 0.3s ease;
+}
+
+button::after, .btn-pesan::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(
+    120deg,
+    transparent,
+    rgba(255, 255, 255, 0.45),
+    transparent
+  );
+  transition: left 0.6s ease;
+}
+
+button:hover::after, .btn-pesan:hover::after {
+  left: 120%;
+}
+
+button:active, .btn-pesan:active {
+  transform: scale(0.96);
+}
+
+/* 4. Animasi Muncul Perlahan (Scroll Reveal) */
+.reveal-item {
+  opacity: 0;
+  transform: translateY(25px);
+  transition: opacity 0.7s ease-out, transform 0.7s ease-out;
+}
+
+.reveal-item.muncul {
+  opacity: 1;
+  transform: translateY(0);
+}

@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Katalog Produk - RSM Cake & Cookies</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://googleapis.com" rel="stylesheet">
+</head>
+<body>
+
+  <header class="navbar">
+    <a href="index.html" class="nav-brand" style="text-decoration: none;">
+      <img src="logo.png" alt="Logo RSM Cake" class="nav-logo">
+      <div class="nav-text">
+        <span class="brand-title">RSM Cake & Cookies</span>
+        <span class="brand-sub">HOMEMADE & FRESH</span>
+      </div>
+    </a>
+    <div class="nav-links">
+      <a href="index.html" class="nav-menu-link">← Beranda</a>
+      <a href="https://wa.me" target="_blank" class="btn-wa-top">Chat WhatsApp</a>
+    </div>
+  </header>
+
+  <div class="marquee-bar">
+    <div class="marquee-track">
+      ✨ RSM Cake & Cookies • Made by Order & Fresh dari Oven • 100% Mentega Pilihan Tanpa Pengawet • Pengiriman Langsung dari Beji, Depok • Terima Pesanan Hampers & Snack Box ✨
+    </div>
+  </div>
+
+  <main class="container" style="padding-top: 35px;">
+    <div class="katalog-header">
+      <h2>Katalog Produk RSM Cake</h2>
+      <p>Pilih kategori di bawah ini untuk melihat varian menu, ukuran, dan harga</p>
+      <div class="kategori-tabs">
+        <button class="tab-btn active" onclick="tampilkanKategori('kue-kering', this)">🍪 Aneka Kue Kering</button>
+        <button class="tab-btn" onclick="tampilkanKategori('bolu', this)">🍰 Aneka Bolu</button>
+        <button class="tab-btn" onclick="tampilkanKategori('snack', this)">🥐 Aneka Snack</button>
+      </div>
+    </div>
+
+    <div id="info-kategori" class="deskripsi-kategori"></div>
+    <div id="daftar-produk" class="produk-grid"></div>
+  </main>
+
+  <footer>
+    <p style="margin-bottom: 6px;">📍 <strong>Beji, Depok</strong> • WhatsApp: 0888-0400-9960</p>
+    <p style="font-size: 0.82rem; opacity: 0.85;">&copy; 2026 <strong>RSM Cake & Cookies</strong>. Homemade & Fresh.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
