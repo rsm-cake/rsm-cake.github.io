@@ -616,26 +616,37 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 });
 /* =========================================================
-   LOGIKA TIRAI OTOMATIS SAAT PINDAH HALAMAN / KATEGORI
+   LOGIKA TIRAI HORDENG 2 SISI (BUKA KIRI-KANAN)
    ========================================================= */
 (function () {
-  // Buat elemen tirai secara otomatis di setiap halaman
-  const curtain = document.createElement("div");
-  curtain.id = "rsm-curtain";
-  curtain.innerHTML = `
-    <img src="logo.png" alt="RSM Logo" onerror="this.style.display='none'">
-    <span>RSM Cake & Cookies</span>
+  const wrap = document.createElement("div");
+  wrap.id = "rsm-curtain-wrap";
+  wrap.innerHTML = `
+    <div class="rsm-curtain-panel rsm-curtain-left"></div>
+    <div class="rsm-curtain-panel rsm-curtain-right"></div>
+    <div class="rsm-curtain-center">
+      <img src="logo.png" alt="RSM Logo" onerror="this.style.display='none'">
+      <div class="rsm-curtain-title">RSM Cake & Cookies</div>
+      <div class="rsm-curtain-motto">Homemade & Fresh</div>
+    </div>
   `;
-  document.documentElement.appendChild(curtain);
+  document.documentElement.appendChild(wrap);
 
-  // Saat halaman selesai dimuat, angkat tirai ke atas (terbuka)
-  window.addEventListener("load", () => {
+  // Buka tirai ke kiri-kanan segera setelah halaman siap (tidak kelamaan)
+  function bukaTirai() {
     setTimeout(() => {
-      curtain.classList.add("curtain-open");
-    }, 180);
-  });
+      wrap.classList.remove("is-closed");
+      wrap.classList.add("is-open");
+    }, 120);
+  }
 
-  // Tangkap klik pada link pindah halaman atau tombol kategori
+  if (document.readyState === "complete") {
+    bukaTirai();
+  } else {
+    window.addEventListener("load", bukaTirai);
+  }
+
+  // Tangkap klik pindah halaman & klik kategori kue
   document.addEventListener("click", (e) => {
     const link = e.target.closest("a, button");
     if (!link) return;
@@ -643,7 +654,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const href = link.getAttribute("href");
     const teks = (link.textContent || "").toLowerCase();
 
-    // 1. Jika klik link pindah halaman internal (.html) dan bukan WhatsApp/tab baru
+    // 1. Klik link pindah halaman (.html)
     if (
       href &&
       !href.startsWith("http") &&
@@ -653,16 +664,17 @@ document.addEventListener("DOMContentLoaded", () => {
       link.target !== "_blank"
     ) {
       e.preventDefault();
-      curtain.classList.remove("curtain-open");
-      curtain.classList.add("curtain-close");
+      wrap.classList.remove("is-open");
+      wrap.classList.add("is-closed");
 
+      // Pas 580ms (tidak terlalu lama, pas tirai rapat tertutup) langsung pindah
       setTimeout(() => {
         window.location.href = href;
-      }, 720);
+      }, 580);
       return;
     }
 
-    // 2. Jika klik tab/tombol kategori di halaman katalog (Kue Kering, Bolu, Snack, Semua)
+    // 2. Klik kategori di katalog (Aneka Kue Kering, Bolu, Snack, Semua)
     const isKategori =
       teks.includes("kue kering") ||
       teks.includes("bolu") ||
@@ -671,13 +683,14 @@ document.addEventListener("DOMContentLoaded", () => {
       teks.includes("semua");
 
     if (isKategori && !href) {
-      curtain.classList.remove("curtain-open");
-      curtain.classList.add("curtain-close");
+      wrap.classList.remove("is-open");
+      wrap.classList.add("is-closed");
 
+      // Tahan 620ms supaya logo & motto terbaca jelas sebelum hordeng terbuka lagi
       setTimeout(() => {
-        curtain.classList.remove("curtain-close");
-        curtain.classList.add("curtain-open");
-      }, 450);
+        wrap.classList.remove("is-closed");
+        wrap.classList.add("is-open");
+      }, 620);
     }
   });
 })();
