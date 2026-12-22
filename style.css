@@ -609,3 +609,48 @@ button:active, .btn:active, [class*="btn"]:active {
   box-shadow: 0 15px 35px rgba(35, 77, 50, 0.08);
   transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
+/* =========================================================
+   ANIMASI TIRAI TRANSISI HALAMAN (RSM CAKE & COOKIES)
+   ========================================================= */
+#rsm-curtain {
+  position: fixed;
+  inset: 0;
+  background: #1b432b; /* Hijau tua khas RM */
+  z-index: 999999;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: #fdf6ec;
+  pointer-events: none;
+  transform: translateY(0%);
+  transition: transform 0.75s cubic-bezier(0.77, 0, 0.175, 1);
+}
+
+/* Tirai naik terbuka setelah halaman siap */
+#rsm-curtain.curtain-open {
+  transform: translateY(-100%);
+}
+
+/* Tirai turun menutup layar saat link diklik */
+#rsm-curtain.curtain-close {
+  transform: translateY(0%);
+  pointer-events: all;
+}
+
+#rsm-curtain img {
+  width: 85px;
+  height: 85px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2.5px solid #d4a359;
+  margin-bottom: 14px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+}
+
+#rsm-curtain span {
+  font-family: Georgia, serif;
+  font-size: 1.25rem;
+  letter-spacing: 1px;
+  font-weight: 600;
+}

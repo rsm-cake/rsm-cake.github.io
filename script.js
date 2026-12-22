@@ -615,3 +615,69 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   });
 });
+/* =========================================================
+   LOGIKA TIRAI OTOMATIS SAAT PINDAH HALAMAN / KATEGORI
+   ========================================================= */
+(function () {
+  // Buat elemen tirai secara otomatis di setiap halaman
+  const curtain = document.createElement("div");
+  curtain.id = "rsm-curtain";
+  curtain.innerHTML = `
+    <img src="logo.png" alt="RSM Logo" onerror="this.style.display='none'">
+    <span>RSM Cake & Cookies</span>
+  `;
+  document.documentElement.appendChild(curtain);
+
+  // Saat halaman selesai dimuat, angkat tirai ke atas (terbuka)
+  window.addEventListener("load", () => {
+    setTimeout(() => {
+      curtain.classList.add("curtain-open");
+    }, 180);
+  });
+
+  // Tangkap klik pada link pindah halaman atau tombol kategori
+  document.addEventListener("click", (e) => {
+    const link = e.target.closest("a, button");
+    if (!link) return;
+
+    const href = link.getAttribute("href");
+    const teks = (link.textContent || "").toLowerCase();
+
+    // 1. Jika klik link pindah halaman internal (.html) dan bukan WhatsApp/tab baru
+    if (
+      href &&
+      !href.startsWith("http") &&
+      !href.startsWith("#") &&
+      !href.startsWith("mailto:") &&
+      !href.startsWith("tel:") &&
+      link.target !== "_blank"
+    ) {
+      e.preventDefault();
+      curtain.classList.remove("curtain-open");
+      curtain.classList.add("curtain-close");
+
+      setTimeout(() => {
+        window.location.href = href;
+      }, 720);
+      return;
+    }
+
+    // 2. Jika klik tab/tombol kategori di halaman katalog (Kue Kering, Bolu, Snack, Semua)
+    const isKategori =
+      teks.includes("kue kering") ||
+      teks.includes("bolu") ||
+      teks.includes("snack") ||
+      teks.includes("kue basah") ||
+      teks.includes("semua");
+
+    if (isKategori && !href) {
+      curtain.classList.remove("curtain-open");
+      curtain.classList.add("curtain-close");
+
+      setTimeout(() => {
+        curtain.classList.remove("curtain-close");
+        curtain.classList.add("curtain-open");
+      }, 450);
+    }
+  });
+})();
