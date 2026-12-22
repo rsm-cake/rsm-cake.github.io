@@ -701,3 +701,113 @@ document.addEventListener("DOMContentLoaded", () => {
     observerHarga.observe(el, { childList: true, characterData: true, subtree: true });
   });
 });
+/* =========================================================
+   RSM MOTION GRAPHIC PACK (AMAN & MUDAH DIHAPUS KEMBALI)
+   ========================================================= */
+document.addEventListener("DOMContentLoaded", () => {
+  // 1. Tambahkan gaya animasi vektor khusus motion graphic
+  const styleMG = document.createElement("style");
+  styleMG.id = "rsm-motion-style";
+  styleMG.textContent = `
+    .rsm-mg-box {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin: 0 auto 16px auto;
+      pointer-events: none;
+    }
+    @keyframes mgSteam {
+      0%, 100% { transform: translateY(0) scaleY(1); opacity: 0.35; }
+      50% { transform: translateY(-9px) scaleY(1.15); opacity: 0.9; }
+    }
+    @keyframes mgFloat {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-7px) rotate(1.5deg); }
+    }
+    @keyframes mgSpin {
+      0% { transform: rotate(0deg) scale(0.9); }
+      50% { transform: rotate(180deg) scale(1.15); }
+      100% { transform: rotate(360deg) scale(0.9); }
+    }
+    @keyframes mgRibbon {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.08); }
+    }
+    .mg-steam-1 { animation: mgSteam 2.4s ease-in-out infinite; }
+    .mg-steam-2 { animation: mgSteam 2.4s ease-in-out 0.8s infinite; }
+    .mg-steam-3 { animation: mgSteam 2.4s ease-in-out 1.6s infinite; }
+    .mg-cake-body { animation: mgFloat 3.2s ease-in-out infinite; transform-origin: center; }
+    .mg-sparkle { animation: mgSpin 5s linear infinite; transform-origin: center; }
+    .mg-ribbon { animation: mgRibbon 2s ease-in-out infinite; transform-origin: center; }
+  `;
+  document.head.appendChild(styleMG);
+
+  // 2. MOTION GRAPHIC 1: Hero Bakery Illustration (Kue Hangat + Uap + Kilau)
+  const heroHeading = document.querySelector("h1");
+  if (heroHeading && heroHeading.parentElement) {
+    const heroMG = document.createElement("div");
+    heroMG.className = "rsm-mg-box";
+    heroMG.innerHTML = `
+      <svg width="160" height="125" viewBox="0 0 160 125" fill="none" xmlns="http://w3.org">
+        <!-- Kilau Bintang Emas -->
+        <path class="mg-sparkle" d="M26 28L29 35L36 38L29 41L26 48L23 41L16 38L23 35L26 28Z" fill="#E5A93C"/>
+        <path class="mg-sparkle" d="M135 22L137 27L142 29L137 31L135 36L133 31L128 29L133 27L135 22Z" fill="#D95D39"/>
+        
+        <!-- Uap Hangat dari Oven -->
+        <path class="mg-steam-1" d="M58 34C58 28 64 26 64 20" stroke="#D95D39" stroke-width="3" stroke-linecap="round"/>
+        <path class="mg-steam-2" d="M80 30C80 23 86 21 86 14" stroke="#E5A93C" stroke-width="3" stroke-linecap="round"/>
+        <path class="mg-steam-3" d="M102 34C102 28 108 26 108 20" stroke="#D95D39" stroke-width="3" stroke-linecap="round"/>
+
+        <!-- Badan Kue & Piring -->
+        <g class="mg-cake-body">
+          <ellipse cx="80" cy="108" rx="58" ry="10" fill="#EAD7C5"/>
+          <rect x="38" y="64" width="84" height="40" rx="14" fill="#F4A261"/>
+          <path d="M38 74C38 66 44 62 52 62H108C116 62 122 66 122 74V78C116 83 110 76 104 80C98 84 92 76 86 80C80 84 74 76 68 80C62 84 56 76 50 80C44 84 38 78 38 78V74Z" fill="#FFF9F2"/>
+          <!-- Ceri & Choco Chips -->
+          <circle cx="80" cy="54" r="9" fill="#D95D39"/>
+          <path d="M80 45C82 39 88 37 92 38" stroke="#1E462E" stroke-width="2.5" stroke-linecap="round"/>
+          <circle cx="58" cy="90" r="3" fill="#5C3A21"/>
+          <circle cx="82" cy="93" r="3" fill="#5C3A21"/>
+          <circle cx="104" cy="89" r="3" fill="#5C3A21"/>
+        </g>
+      </svg>
+    `;
+    heroHeading.parentElement.insertBefore(heroMG, heroHeading);
+  }
+
+  // 3. MOTION GRAPHIC 2: Ikon Bergerak pada Kartu Keunggulan
+  const featureCards = document.querySelectorAll(".feature-card, .keunggulan-item, .card");
+  featureCards.forEach((card, idx) => {
+    // Pasang hanya di 3 kartu keunggulan awal di halaman beranda (bukan katalog)
+    if (!document.getElementById("daftar-produk") && idx < 3) {
+      const badge = document.createElement("div");
+      badge.style.cssText = "width:38px;height:38px;margin:0 auto 10px;border-radius:50%;background:#FDECE4;display:flex;align-items:center;justify-content:center;";
+      badge.innerHTML = `
+        <svg class="mg-ribbon" width="22" height="22" viewBox="0 0 24 24" fill="none">
+          <circle cx="12" cy="12" r="9" stroke="#D95D39" stroke-width="2.2"/>
+          <path d="M8 12.5L10.8 15.2L16.5 9.5" stroke="#1E462E" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      `;
+      card.insertBefore(badge, card.firstChild);
+    }
+  });
+
+  // 4. MOTION GRAPHIC 3: Animasi Kotak Snack Box Berpita di Area Kalkulator
+  const calcArea = document.querySelector("#kalkulator-snack, .kalkulator-container, [id*='kalkulator'], [class*='kalkulator']");
+  if (calcArea) {
+    const boxMG = document.createElement("div");
+    boxMG.className = "rsm-mg-box";
+    boxMG.innerHTML = `
+      <svg width="95" height="80" viewBox="0 0 95 80" fill="none" xmlns="http://w3.org">
+        <g class="mg-ribbon">
+          <rect x="18" y="32" width="59" height="38" rx="8" fill="#F4A261"/>
+          <rect x="14" y="24" width="67" height="12" rx="5" fill="#D95D39"/>
+          <rect x="43" y="24" width="9" height="46" fill="#FFF9F2"/>
+          <path d="M47 24C40 12 28 14 31 22C33 26 42 24 47 24Z" fill="#E5A93C"/>
+          <path d="M48 24C55 12 67 14 64 22C62 26 53 24 48 24Z" fill="#E5A93C"/>
+        </g>
+      </svg>
+    `;
+    calcArea.insertBefore(boxMG, calcArea.firstChild);
+  }
+});
