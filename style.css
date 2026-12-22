@@ -538,3 +538,74 @@ button:active, .btn-pesan:active {
   opacity: 1;
   transform: translateY(0);
 }
+/* =========================================================
+   UPGRADE VISUAL: PLAYFUL, FRESH & LUXURY BAKERY
+   ========================================================= */
+
+header, nav, .navbar {
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  transition: all 0.35s ease;
+}
+
+.card, .product-card, .katalog-item, [class*="card"] {
+  position: relative;
+  overflow: hidden;
+  border-radius: 20px !important;
+  transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1), 
+              box-shadow 0.4s ease, 
+              border-color 0.3s ease !important;
+  will-change: transform;
+}
+
+.card:hover, .product-card:hover, .katalog-item:hover, [class*="card"]:hover {
+  transform: translateY(-10px) scale(1.02) !important;
+  box-shadow: 0 22px 40px rgba(217, 93, 57, 0.18) !important;
+}
+
+.card::before, .product-card::before, .katalog-item::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(120deg, transparent, rgba(255, 255, 255, 0.45), transparent);
+  transform: skewX(-25deg);
+  transition: left 0.65s ease;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.card:hover::before, .product-card:hover::before, .katalog-item::before {
+  left: 140%;
+}
+
+.card img, .product-card img, .katalog-item img {
+  transition: transform 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94) !important;
+}
+
+.card:hover img, .product-card:hover img, .katalog-item:hover img {
+  transform: scale(1.1) rotate(2deg) !important;
+}
+
+button, .btn, [class*="btn"] {
+  transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), 
+              box-shadow 0.25s ease, 
+              filter 0.25s ease !important;
+}
+
+button:hover, .btn:hover, [class*="btn"]:hover {
+  transform: translateY(-3px) scale(1.03);
+  filter: brightness(1.06);
+}
+
+button:active, .btn:active, [class*="btn"]:active {
+  transform: scale(0.92) !important;
+}
+
+#kalkulator-snack, .kalkulator-container, [id*="kalkulator"], [class*="kalkulator"], [class*="snack"] {
+  border-radius: 24px !important;
+  box-shadow: 0 15px 35px rgba(35, 77, 50, 0.08);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}

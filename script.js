@@ -532,3 +532,86 @@ document.addEventListener("DOMContentLoaded", () => {
     observer.observe(el);
   });
 });
+/* =========================================================
+   FULL ANIMASI MANDIRI (TANPA LINK LUAR / LANGSUNG JALAN)
+   ========================================================= */
+document.addEventListener("DOMContentLoaded", () => {
+  // 1. Animasi Kartu Produk Muncul Bergelombang saat di-scroll
+  const cards = document.querySelectorAll(".card, .product-card, .katalog-item, [class*='card']");
+  cards.forEach((card, index) => {
+    card.style.opacity = "0";
+    card.style.transform = "translateY(40px) scale(0.95)";
+    card.style.transition = `opacity 0.6s ease ${(index % 6) * 0.08}s, transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) ${(index % 6) * 0.08}s`;
+  });
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.style.opacity = "1";
+        entry.target.style.transform = "translateY(0) scale(1)";
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+
+  cards.forEach((card) => observer.observe(card));
+
+  // 2. Animasi Gambar/Logo Utama Melayang Lembut
+  const heroImg = document.querySelector(".hero img, header img, .logo-hero");
+  if (heroImg) {
+    heroImg.animate([
+      { transform: "translateY(0px) rotate(0deg)" },
+      { transform: "translateY(-10px) rotate(1.5deg)" },
+      { transform: "translateY(0px) rotate(0deg)" }
+    ], {
+      duration: 3000,
+      iterations: Infinity,
+      easing: "ease-in-out"
+    });
+  }
+
+  // 3. Efek Playful: Partikel Kue Terbang & Kotak Kalkulator Membal saat Klik
+  const emojis = ["🧁", "🍪", "🍰", "🍩", "🥐", "✨"];
+  document.addEventListener("click", (e) => {
+    const btn = e.target.closest("button, .btn, input[type='checkbox'], label");
+    if (!btn) return;
+
+    // Munculkan 3 ikon kue terbang dari kursor
+    for (let i = 0; i < 3; i++) {
+      const pop = document.createElement("span");
+      pop.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+      pop.style.position = "fixed";
+      pop.style.left = `${e.clientX}px`;
+      pop.style.top = `${e.clientY}px`;
+      pop.style.fontSize = "1.5rem";
+      pop.style.pointerEvents = "none";
+      pop.style.zIndex = "9999";
+      document.body.appendChild(pop);
+
+      const moveX = (Math.random() - 0.5) * 110;
+      const moveY = -50 - Math.random() * 60;
+      const rot = (Math.random() - 0.5) * 90;
+
+      pop.animate([
+        { transform: "translate(0, 0) scale(0.5) rotate(0deg)", opacity: 1 },
+        { transform: `translate(${moveX}px, ${moveY}px) scale(1.3) rotate(${rot}deg)`, opacity: 0 }
+      ], {
+        duration: 800,
+        easing: "cubic-bezier(0.25, 1, 0.5, 1)"
+      }).onfinish = () => pop.remove();
+    }
+
+    // Efek kotak kalkulator membal saat item dipilih
+    const calcBox = btn.closest("#kalkulator-snack, .kalkulator-container, [id*='kalkulator'], [class*='kalkulator']");
+    if (calcBox) {
+      calcBox.animate([
+        { transform: "scale(0.98)" },
+        { transform: "scale(1.01)" },
+        { transform: "scale(1)" }
+      ], {
+        duration: 350,
+        easing: "ease-out"
+      });
+    }
+  });
+});
