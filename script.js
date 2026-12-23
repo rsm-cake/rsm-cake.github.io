@@ -812,28 +812,28 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 });
 /* ==========================================================================
-   TAMBAHAN TEMA & LAYOUT BARU (AMAN - TINGGAL HAPUS JIKA INGIN KEMBALI)
+   TAMBAHAN TEMA, FONT BAKERY & FITUR SEARCH (AMAN - TINGGAL HAPUS JIKA INGIN KEMBALI)
    ========================================================================== */
-(function terapkanTemaBakery() {
-  // 1. Muat Font Bertema Artisan Bakery dari Google Fonts
+(function terapkanTemaBakeryLengkap() {
+  // 1. Muat Font Artisan Bakery dari Google Fonts dengan URL lengkap
   const linkFont = document.createElement('link');
   linkFont.rel = 'stylesheet';
   linkFont.href = 'https://googleapis.com';
   document.head.appendChild(linkFont);
 
-  // 2. Suntikkan CSS Override untuk Warna, Font, dan Tata Letak Kartu
+  // 2. Suntikkan CSS Tema Warm Bakery & Tata Letak Baru
   const styleBaru = document.createElement('style');
   styleBaru.id = 'tema-bakery-override';
   styleBaru.textContent = `
     :root {
-      --bg-utama: #FFFDF9;
+      --bg-utama: #FDF8F2;
       --bg-kartu: #FFFFFF;
-      --cokelat-tua: #3E2723;
-      --cokelat-kopi: #5D4037;
+      --cokelat-tua: #3B2314;
+      --cokelat-kopi: #634838;
       --aksen-karamel: #C86D3B;
-      --aksen-hover: #A85528;
-      --krem-lembut: #F7EFE5;
-      --garis-halus: #EADBC8;
+      --aksen-hover: #A65326;
+      --krem-hangat: #F5EBE0;
+      --garis-halus: #E6D5C3;
     }
 
     body {
@@ -842,21 +842,21 @@ document.addEventListener("DOMContentLoaded", () => {
       font-family: 'Plus Jakarta Sans', sans-serif !important;
     }
 
-    h1, h2, h3, h4, .judul-hero {
-      font-family: 'Fraunces', serif !important;
+    h1, h2, h3, h4 {
+      font-family: 'Fraunces', Georgia, serif !important;
       color: var(--cokelat-tua) !important;
-      letter-spacing: -0.02em;
+      letter-spacing: -0.02em !important;
     }
 
-    /* Ubah warna header & running text agar lebih hangat */
+    /* Header & Banner Atas */
     header, nav {
-      background-color: rgba(255, 253, 249, 0.95) !important;
+      background-color: rgba(253, 248, 242, 0.96) !important;
       border-bottom: 1px solid var(--garis-halus) !important;
     }
 
-    .running-text, .top-banner, [style*="background:#1b4332"], [style*="background-color: rgb(27, 67, 50)"] {
+    marquee, .running-text, .top-banner, [style*="background:#1b4332"], [style*="background-color: rgb(27, 67, 50)"] {
       background-color: var(--cokelat-tua) !important;
-      color: #F7EFE5 !important;
+      color: #F5EBE0 !important;
     }
 
     /* Tombol Tab Kategori */
@@ -865,8 +865,8 @@ document.addEventListener("DOMContentLoaded", () => {
       border: 1.5px solid var(--cokelat-tua) !important;
       color: var(--cokelat-tua) !important;
       background: #FFFFFF !important;
-      border-radius: 50px !important;
-      padding: 10px 22px !important;
+      border-radius: 999px !important;
+      padding: 10px 24px !important;
       font-weight: 600 !important;
       transition: all 0.25s ease !important;
     }
@@ -875,26 +875,54 @@ document.addEventListener("DOMContentLoaded", () => {
       background-color: var(--aksen-karamel) !important;
       border-color: var(--aksen-karamel) !important;
       color: #FFFFFF !important;
-      box-shadow: 0 4px 12px rgba(200, 109, 59, 0.28) !important;
+      box-shadow: 0 6px 16px rgba(200, 109, 59, 0.25) !important;
     }
 
-    /* Tata Letak Grid Katalog (Lebih Rapi & Tidak Terlihat Kaku) */
+    /* Kolom Pencarian (Fitur Baru) */
+    #rsm-search-wrap {
+      max-width: 520px;
+      margin: 22px auto 10px auto;
+      padding: 0 18px;
+    }
+
+    #rsm-search-input {
+      width: 100%;
+      padding: 12px 20px;
+      border-radius: 999px;
+      border: 1.5px solid var(--garis-halus);
+      background: #FFFFFF;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.92rem;
+      color: var(--cokelat-tua);
+      outline: none;
+      box-shadow: 0 4px 14px rgba(59, 35, 20, 0.04);
+      transition: border-color 0.2s, box-shadow 0.2s;
+      box-sizing: border-box;
+    }
+
+    #rsm-search-input:focus {
+      border-color: var(--aksen-karamel);
+      box-shadow: 0 6px 20px rgba(200, 109, 59, 0.15);
+    }
+
+    /* Tata Letak Grid Katalog (Lebih Proporsional & Natural) */
     #daftar-produk {
       display: grid !important;
-      grid-template-columns: repeat(auto-fill, minmax(265px, 1fr)) !important;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)) !important;
       gap: 24px !important;
-      max-width: 1180px !important;
-      margin: 28px auto !important;
+      max-width: 1160px !important;
+      margin: 24px auto 48px auto !important;
       padding: 0 18px !important;
     }
 
-    /* Desain Kartu Produk */
     #daftar-produk .produk-card {
+      opacity: 1 !important;
+      transform: none !important;
       background: var(--bg-kartu) !important;
       border: 1px solid var(--garis-halus) !important;
-      border-radius: 20px !important;
+      border-radius: 22px !important;
       overflow: hidden !important;
-      box-shadow: 0 8px 24px rgba(62, 39, 35, 0.05) !important;
+      box-shadow: 0 8px 24px rgba(59, 35, 20, 0.05) !important;
       display: flex !important;
       flex-direction: column !important;
       transition: transform 0.28s ease, box-shadow 0.28s ease !important;
@@ -902,21 +930,21 @@ document.addEventListener("DOMContentLoaded", () => {
 
     #daftar-produk .produk-card:hover {
       transform: translateY(-6px) !important;
-      box-shadow: 0 14px 32px rgba(62, 39, 35, 0.12) !important;
+      box-shadow: 0 16px 32px rgba(59, 35, 20, 0.11) !important;
     }
 
-    /* Foto Produk Proporsional */
     #daftar-produk .produk-card img {
       width: 100% !important;
       aspect-ratio: 4 / 3 !important;
       height: auto !important;
       object-fit: cover !important;
-      border-bottom: 1px solid var(--krem-lembut) !important;
+      background-color: var(--krem-hangat) !important;
+      border-bottom: 1px solid var(--krem-hangat) !important;
       cursor: pointer !important;
     }
 
     #daftar-produk .card-body {
-      padding: 18px !important;
+      padding: 18px 20px 20px 20px !important;
       display: flex !important;
       flex-direction: column !important;
       flex-grow: 1 !important;
@@ -924,7 +952,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     #daftar-produk .card-body h4 {
-      font-size: 1.2rem !important;
+      font-size: 1.22rem !important;
       margin: 0 0 6px 0 !important;
       line-height: 1.3 !important;
       cursor: pointer !important;
@@ -934,14 +962,27 @@ document.addEventListener("DOMContentLoaded", () => {
       font-size: 0.86rem !important;
       color: var(--cokelat-kopi) !important;
       line-height: 1.5 !important;
-      margin-bottom: 14px !important;
+      margin-bottom: 10px !important;
       display: -webkit-box !important;
       -webkit-line-clamp: 2 !important;
       -webkit-box-orient: vertical !important;
       overflow: hidden !important;
     }
 
-    /* Tombol Pilih Ukuran */
+    .btn-lihat-bahan {
+      background: none !important;
+      border: none !important;
+      color: var(--aksen-karamel) !important;
+      font-size: 0.8rem !important;
+      font-weight: 600 !important;
+      padding: 0 !important;
+      margin-bottom: 14px !important;
+      text-align: left !important;
+      cursor: pointer !important;
+      text-decoration: underline !important;
+      width: fit-content !important;
+    }
+
     .pilihan-ukuran {
       display: flex !important;
       flex-wrap: wrap !important;
@@ -955,7 +996,7 @@ document.addEventListener("DOMContentLoaded", () => {
       padding: 5px 11px !important;
       border-radius: 8px !important;
       border: 1px solid var(--garis-halus) !important;
-      background: var(--krem-lembut) !important;
+      background: var(--krem-hangat) !important;
       color: var(--cokelat-tua) !important;
       font-weight: 600 !important;
       cursor: pointer !important;
@@ -967,7 +1008,6 @@ document.addEventListener("DOMContentLoaded", () => {
       border-color: var(--cokelat-tua) !important;
     }
 
-    /* Bagian Harga & Tombol Pesan */
     .card-footer {
       display: flex !important;
       align-items: center !important;
@@ -977,8 +1017,8 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     .harga {
-      font-family: 'Fraunces', serif !important;
-      font-size: 1.15rem !important;
+      font-family: 'Fraunces', Georgia, serif !important;
+      font-size: 1.18rem !important;
       font-weight: 700 !important;
       color: var(--aksen-karamel) !important;
     }
@@ -998,43 +1038,57 @@ document.addEventListener("DOMContentLoaded", () => {
     .btn-pesan:hover {
       background-color: var(--aksen-hover) !important;
     }
-
-    /* Tombol Tambahan Lihat Komposisi */
-    .btn-lihat-bahan {
-      background: none !important;
-      border: none !important;
-      color: var(--aksen-karamel) !important;
-      font-size: 0.8rem !important;
-      font-weight: 600 !important;
-      padding: 0 !important;
-      margin-bottom: 12px !important;
-      text-align: left !important;
-      cursor: pointer !important;
-      text-decoration: underline !important;
-      width: fit-content !important;
-    }
   `;
   document.head.appendChild(styleBaru);
 
-  // 3. Otomatis tambahkan tombol "Lihat Komposisi" di setiap kartu tanpa mengubah fungsi asli
-  const daftarProduk = document.getElementById('daftar-produk');
-  if (daftarProduk) {
-    const observer = new MutationObserver(() => {
-      daftarProduk.querySelectorAll('.produk-card').forEach((card) => {
-        if (!card.querySelector('.btn-lihat-bahan')) {
-          const desc = card.querySelector('.desc-produk');
-          const judul = card.querySelector('h4');
-          if (desc && judul) {
-            const btnBahan = document.createElement('button');
-            btnBahan.type = 'button';
-            btnBahan.className = 'btn-lihat-bahan';
-            btnBahan.textContent = 'Lihat komposisi bahan →';
-            btnBahan.onclick = () => judul.click(); // Memicu modal detail asli Anda
-            desc.insertAdjacentElement('afterend', btnBahan);
-          }
-        }
+  // 3. Fungsi Pasang Tombol Komposisi & Kolom Pencarian
+  function percantikKatalog() {
+    const daftarProduk = document.getElementById('daftar-produk');
+    if (!daftarProduk) return;
+
+    // Pasang Search Bar di atas daftar produk jika belum ada
+    if (!document.getElementById('rsm-search-wrap')) {
+      const searchWrap = document.createElement('div');
+      searchWrap.id = 'rsm-search-wrap';
+      const inputSearch = document.createElement('input');
+      inputSearch.type = 'text';
+      inputSearch.id = 'rsm-search-input';
+      inputSearch.placeholder = '🔍 Cari nama kue, bolu, atau snack...';
+      inputSearch.addEventListener('input', function() {
+        const kataKunci = this.value.toLowerCase().trim();
+        daftarProduk.querySelectorAll('.produk-card').forEach((card) => {
+          const teksKartu = card.textContent.toLowerCase();
+          card.style.display = teksKartu.includes(kataKunci) ? 'flex' : 'none';
+        });
       });
+      searchWrap.appendChild(inputSearch);
+      daftarProduk.parentNode.insertBefore(searchWrap, daftarProduk);
+    }
+
+    // Tambahkan tombol "Lihat komposisi bahan" pada setiap kartu
+    daftarProduk.querySelectorAll('.produk-card').forEach((card) => {
+      if (!card.querySelector('.btn-lihat-bahan')) {
+        const desc = card.querySelector('.desc-produk');
+        const judul = card.querySelector('h4');
+        if (desc && judul) {
+          const btnBahan = document.createElement('button');
+          btnBahan.type = 'button';
+          btnBahan.className = 'btn-lihat-bahan';
+          btnBahan.textContent = 'Lihat komposisi bahan →';
+          btnBahan.onclick = () => judul.click();
+          desc.insertAdjacentElement('afterend', btnBahan);
+        }
+      }
     });
-    observer.observe(daftarProduk, { childList: true });
+  }
+
+  // Jalankan segera dan setiap kali kategori diganti
+  percantikKatalog();
+  window.addEventListener('DOMContentLoaded', percantikKatalog);
+  setTimeout(percantikKatalog, 400);
+
+  const daftarEl = document.getElementById('daftar-produk');
+  if (daftarEl) {
+    new MutationObserver(percantikKatalog).observe(daftarEl, { childList: true });
   }
 })();
