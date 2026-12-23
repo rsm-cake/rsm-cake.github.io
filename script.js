@@ -811,3 +811,230 @@ document.addEventListener("DOMContentLoaded", () => {
     calcArea.insertBefore(boxMG, calcArea.firstChild);
   }
 });
+/* ==========================================================================
+   TAMBAHAN TEMA & LAYOUT BARU (AMAN - TINGGAL HAPUS JIKA INGIN KEMBALI)
+   ========================================================================== */
+(function terapkanTemaBakery() {
+  // 1. Muat Font Bertema Artisan Bakery dari Google Fonts
+  const linkFont = document.createElement('link');
+  linkFont.rel = 'stylesheet';
+  linkFont.href = 'https://googleapis.com';
+  document.head.appendChild(linkFont);
+
+  // 2. Suntikkan CSS Override untuk Warna, Font, dan Tata Letak Kartu
+  const styleBaru = document.createElement('style');
+  styleBaru.id = 'tema-bakery-override';
+  styleBaru.textContent = `
+    :root {
+      --bg-utama: #FFFDF9;
+      --bg-kartu: #FFFFFF;
+      --cokelat-tua: #3E2723;
+      --cokelat-kopi: #5D4037;
+      --aksen-karamel: #C86D3B;
+      --aksen-hover: #A85528;
+      --krem-lembut: #F7EFE5;
+      --garis-halus: #EADBC8;
+    }
+
+    body {
+      background-color: var(--bg-utama) !important;
+      color: var(--cokelat-tua) !important;
+      font-family: 'Plus Jakarta Sans', sans-serif !important;
+    }
+
+    h1, h2, h3, h4, .judul-hero {
+      font-family: 'Fraunces', serif !important;
+      color: var(--cokelat-tua) !important;
+      letter-spacing: -0.02em;
+    }
+
+    /* Ubah warna header & running text agar lebih hangat */
+    header, nav {
+      background-color: rgba(255, 253, 249, 0.95) !important;
+      border-bottom: 1px solid var(--garis-halus) !important;
+    }
+
+    .running-text, .top-banner, [style*="background:#1b4332"], [style*="background-color: rgb(27, 67, 50)"] {
+      background-color: var(--cokelat-tua) !important;
+      color: #F7EFE5 !important;
+    }
+
+    /* Tombol Tab Kategori */
+    .tab-btn {
+      font-family: 'Plus Jakarta Sans', sans-serif !important;
+      border: 1.5px solid var(--cokelat-tua) !important;
+      color: var(--cokelat-tua) !important;
+      background: #FFFFFF !important;
+      border-radius: 50px !important;
+      padding: 10px 22px !important;
+      font-weight: 600 !important;
+      transition: all 0.25s ease !important;
+    }
+
+    .tab-btn.active, .tab-btn:hover {
+      background-color: var(--aksen-karamel) !important;
+      border-color: var(--aksen-karamel) !important;
+      color: #FFFFFF !important;
+      box-shadow: 0 4px 12px rgba(200, 109, 59, 0.28) !important;
+    }
+
+    /* Tata Letak Grid Katalog (Lebih Rapi & Tidak Terlihat Kaku) */
+    #daftar-produk {
+      display: grid !important;
+      grid-template-columns: repeat(auto-fill, minmax(265px, 1fr)) !important;
+      gap: 24px !important;
+      max-width: 1180px !important;
+      margin: 28px auto !important;
+      padding: 0 18px !important;
+    }
+
+    /* Desain Kartu Produk */
+    #daftar-produk .produk-card {
+      background: var(--bg-kartu) !important;
+      border: 1px solid var(--garis-halus) !important;
+      border-radius: 20px !important;
+      overflow: hidden !important;
+      box-shadow: 0 8px 24px rgba(62, 39, 35, 0.05) !important;
+      display: flex !important;
+      flex-direction: column !important;
+      transition: transform 0.28s ease, box-shadow 0.28s ease !important;
+    }
+
+    #daftar-produk .produk-card:hover {
+      transform: translateY(-6px) !important;
+      box-shadow: 0 14px 32px rgba(62, 39, 35, 0.12) !important;
+    }
+
+    /* Foto Produk Proporsional */
+    #daftar-produk .produk-card img {
+      width: 100% !important;
+      aspect-ratio: 4 / 3 !important;
+      height: auto !important;
+      object-fit: cover !important;
+      border-bottom: 1px solid var(--krem-lembut) !important;
+      cursor: pointer !important;
+    }
+
+    #daftar-produk .card-body {
+      padding: 18px !important;
+      display: flex !important;
+      flex-direction: column !important;
+      flex-grow: 1 !important;
+      text-align: left !important;
+    }
+
+    #daftar-produk .card-body h4 {
+      font-size: 1.2rem !important;
+      margin: 0 0 6px 0 !important;
+      line-height: 1.3 !important;
+      cursor: pointer !important;
+    }
+
+    #daftar-produk .desc-produk {
+      font-size: 0.86rem !important;
+      color: var(--cokelat-kopi) !important;
+      line-height: 1.5 !important;
+      margin-bottom: 14px !important;
+      display: -webkit-box !important;
+      -webkit-line-clamp: 2 !important;
+      -webkit-box-orient: vertical !important;
+      overflow: hidden !important;
+    }
+
+    /* Tombol Pilih Ukuran */
+    .pilihan-ukuran {
+      display: flex !important;
+      flex-wrap: wrap !important;
+      gap: 6px !important;
+      margin-top: auto !important;
+      margin-bottom: 14px !important;
+    }
+
+    .btn-ukuran {
+      font-size: 0.78rem !important;
+      padding: 5px 11px !important;
+      border-radius: 8px !important;
+      border: 1px solid var(--garis-halus) !important;
+      background: var(--krem-lembut) !important;
+      color: var(--cokelat-tua) !important;
+      font-weight: 600 !important;
+      cursor: pointer !important;
+    }
+
+    .btn-ukuran.active {
+      background: var(--cokelat-tua) !important;
+      color: #FFFFFF !important;
+      border-color: var(--cokelat-tua) !important;
+    }
+
+    /* Bagian Harga & Tombol Pesan */
+    .card-footer {
+      display: flex !important;
+      align-items: center !important;
+      justify-content: space-between !important;
+      padding-top: 12px !important;
+      border-top: 1px dashed var(--garis-halus) !important;
+    }
+
+    .harga {
+      font-family: 'Fraunces', serif !important;
+      font-size: 1.15rem !important;
+      font-weight: 700 !important;
+      color: var(--aksen-karamel) !important;
+    }
+
+    .btn-pesan {
+      background-color: var(--aksen-karamel) !important;
+      color: #FFFFFF !important;
+      border: none !important;
+      border-radius: 10px !important;
+      padding: 8px 16px !important;
+      font-weight: 600 !important;
+      font-size: 0.85rem !important;
+      cursor: pointer !important;
+      transition: background 0.2s !important;
+    }
+
+    .btn-pesan:hover {
+      background-color: var(--aksen-hover) !important;
+    }
+
+    /* Tombol Tambahan Lihat Komposisi */
+    .btn-lihat-bahan {
+      background: none !important;
+      border: none !important;
+      color: var(--aksen-karamel) !important;
+      font-size: 0.8rem !important;
+      font-weight: 600 !important;
+      padding: 0 !important;
+      margin-bottom: 12px !important;
+      text-align: left !important;
+      cursor: pointer !important;
+      text-decoration: underline !important;
+      width: fit-content !important;
+    }
+  `;
+  document.head.appendChild(styleBaru);
+
+  // 3. Otomatis tambahkan tombol "Lihat Komposisi" di setiap kartu tanpa mengubah fungsi asli
+  const daftarProduk = document.getElementById('daftar-produk');
+  if (daftarProduk) {
+    const observer = new MutationObserver(() => {
+      daftarProduk.querySelectorAll('.produk-card').forEach((card) => {
+        if (!card.querySelector('.btn-lihat-bahan')) {
+          const desc = card.querySelector('.desc-produk');
+          const judul = card.querySelector('h4');
+          if (desc && judul) {
+            const btnBahan = document.createElement('button');
+            btnBahan.type = 'button';
+            btnBahan.className = 'btn-lihat-bahan';
+            btnBahan.textContent = 'Lihat komposisi bahan →';
+            btnBahan.onclick = () => judul.click(); // Memicu modal detail asli Anda
+            desc.insertAdjacentElement('afterend', btnBahan);
+          }
+        }
+      });
+    });
+    observer.observe(daftarProduk, { childList: true });
+  }
+})();
